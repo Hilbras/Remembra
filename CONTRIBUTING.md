@@ -1,65 +1,88 @@
-# Contributing to Remembra
+# Contributing to Remembera
 
-Thanks for your interest in making AI assistants remember better.
+Thanks for helping AI assistants remember better.
 
-## Development
+## Development setup
 
 ```bash
 git clone https://github.com/Hilbras/Remembra.git
 cd Remembra
-npm install
-npm run build
-npm test
+cargo build
+cargo test
 ```
 
-- `npm run build` — compile TypeScript to `dist/`
-- `npm run dev` — watch mode
-- `npm test` — run the test suite (Node's built-in runner)
+Requirements: Rust 1.89+ (edition 2024, `rust-toolchain.toml` pins stable).
+
+## Quality gates
+
+Every change must pass:
+
+```bash
+cargo fmt -- --check
+cargo clippy --all-targets -- -D warnings
+cargo test
+```
+
+Or in one step: `just preflight`.
+
+Rules:
+
+- No `unsafe` (`unsafe_code = "forbid"` in `Cargo.toml`).
+- No new warnings under `-D warnings`.
+- Every behavior change needs a test in `tests/` (core, features, or http).
+- Public functions get doc comments; `#[must_use]` where appropriate.
+
+## Project layout
+
+| Path | Purpose |
+|---|---|
+| `src/model.rs` | Memory types, trust, provenance, relations, inputs |
+| `src/store.rs` | SQLite schema, queries, FTS5, history, audit |
+| `src/service.rs` | Write path, search orchestration, tiers, snapshots |
+| `src/retrieval.rs` | Scoring, fusion, modifiers, ranking |
+| `src/` others | See [docs/architecture.md](docs/architecture.md) |
+| `tests/core.rs` | Model, crypto, service unit tests |
+| `tests/features.rs` | Feature integration tests |
+| `tests/http.rs` | HTTP route and middleware tests |
+| `docs/` | Reference and explanation docs |
+
+## Adding a feature
+
+1. Update the model/input types first (`src/model.rs`).
+2. Implement in the owning module; keep the store and service in sync.
+3. Wire the surface: CLI (`src/main.rs`), HTTP (`src/http.rs`), MCP
+   (`src/mcp.rs`).
+4. Add tests.
+5. Update `docs/` and `CHANGELOG.md` under `Unreleased`.
 
 ## Testing the MCP server manually
 
-Pipe JSON-RPC messages into it:
-
 ```bash
 printf '%s\n' \
-  '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2024-11-05","capabilities":{},"clientInfo":{"name":"dev","version":"0"}}}' \
+  '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"dev","version":"0"}}}' \
   '{"jsonrpc":"2.0","method":"notifications/initialized"}' \
   '{"jsonrpc":"2.0","id":2,"method":"tools/list"}' \
-  | node dist/index.js
+  | cargo run --quiet -- mcp
 ```
 
 ## Versioning
 
-Package versions match roadmap milestones: **3.0.0 = v3**, **4.0.0 = v4**,
-**4.1.0 = v4.1** — the next milestone ships as its own `.0` version.
-(Earlier releases: 0.1.0 = v1, 0.2.0 = v1.5, 0.3.0 = v2, 0.4.0 = v3.)
+Versions follow the Remembra roadmap milestones: `6.0.0` is the V6 generation
+(this rewrite). Patch and minor bumps change behavior additively.
 
-To cut a release:
+## Releasing
+
+1. Update `version` in `Cargo.toml` and move `CHANGELOG.md` `Unreleased` to
+   `[x.y.z]`.
+2. Run the preflight gate.
+3. Commit, tag `vX.Y.Z`, push, and create the GitHub release:
 
 ```bash
-npm version 4.2.0        # bumps package.json + creates the tag
+git tag v6.0.0
 git push origin main --tags
-gh release create v4.0.0 --title "Remembra v4.0.0 — <headline>" --notes "<see CHANGELOG>"
-npm publish              # prepublishOnly runs build + tests
+gh release create v6.0.0 --title "Remembera 6.0.0 — the V6 rewrite" --notes-file notes.md
 ```
 
-## Guidelines
+## Security
 
-- **Keep storage human-readable** — memories are markdown files users may open, edit, or
-  version by hand. Don't break the frontmatter format without a migration.
-- **Keep retrieval layered** — roles must always surface; scope isolation must never leak
-  across projects. New ranking signals (like embeddings) go behind the same interface.
-- **Scope changes to one concern** per pull request.
-- **Add tests** for anything in `store.ts` or `retrieval.ts`.
-
-## Reporting issues
-
-Open an issue with:
-1. What you expected vs. what happened
-2. Your client (OpenCode / Claude Code / Cline / Kimi Code) and version
-3. Relevant memory files (redact contents if needed — structure is enough)
-
-## Roadmap context
-
-See the README roadmap before picking up work: v3 (lifecycle, merging,
-maintenance) is current; the next milestone is v4.
+Report vulnerabilities privately — see [SECURITY.md](SECURITY.md).

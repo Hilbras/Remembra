@@ -1,9 +1,6 @@
-node_modules/
-dist/
-*.log
-.npmrc
-python/dist/
-python/build/
-python/*.egg-info/
-__pycache__/
-*.pyc
+/target
+*.db
+*.db-shm
+*.db-wal
+.DS_Store
+.env

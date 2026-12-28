@@ -1,75 +1,124 @@
-# Getting Started
+# Getting started
 
-## Requirements
+This guide takes you from zero to a working Remembera in five minutes.
 
-Node.js `18.14.1` or newer is required.
+## 1. Build
 
-## Install
-
-```bash
-npm install -g @hilbras/remembra
-```
-
-Remembra defaults to keyword-only memory and needs no API key. Choose MCP for
-OpenCode, Claude Code, Cline, or Kimi Code:
+**Requirements:** Rust 1.89+ (edition 2024).
 
 ```bash
-claude mcp add remembra -- remembra
+git clone https://github.com/Hilbras/Remembra.git
+cd Remembra
+cargo build --release
 ```
 
-See [client setup](clients.md) for configuration examples.
+The binary is `target/release/remembera`. It is self-contained: SQLite and
+FTS5 are bundled, no external runtime is required.
 
-## Run HTTP mode
+## 2. Store your first memory
 
 ```bash
-export REMEMBRA_API_KEY="replace-with-a-long-random-secret"
-remembra --http --port 8787
+./target/release/remembera store \
+  "The user prefers dark mode in the IDE" \
+  --type preference --tag ui
 ```
 
-The server binds to all interfaces when a key is configured. Without a key it
-binds to loopback only. Verify readiness:
+Output is the stored memory as JSON:
+
+```json
+{
+  "id": "mem_01MAZ0DVR3Y9SEB3015XMYJPN3",
+  "type": "preference",
+  "content": "The user prefers dark mode in the IDE",
+  "scope": "global",
+  "tags": ["ui"],
+  "importance": 3,
+  "confidence": 0.8,
+  "trust": "trusted",
+  "version": 1
+}
+```
+
+The database defaults to `remembera.db` in the current directory. Override it
+with `REMEMBRA_DB=/path/to/remembera.db`.
+
+## 3. Search and context
 
 ```bash
-curl http://127.0.0.1:8787/health
+# Hybrid keyword + vector search
+./target/release/remembera search "dark mode" --limit 5
+
+# A token-bounded context block for an assistant
+./target/release/remembera context "dark mode" --max-tokens 200
 ```
 
-## Use the TypeScript SDK
+`search` returns ranked hits with a fused score. `context` returns a rendered
+block that fits a token budget.
 
-```ts
-import { Remembra } from "@hilbras/remembra/sdk";
-
-const memory = new Remembra({
-  endpoint: "http://127.0.0.1:8787",
-  apiKey: process.env.REMEMBRA_API_KEY,
-});
-
-await memory.store({ type: "fact", content: "The API uses /api/v1" });
-const results = await memory.search({ query: "API", limit: 5 });
-```
-
-The SDK is side-effect-free and does not start the CLI. New HTTP integrations
-should use `/api/v1`; existing unversioned routes remain supported.
-
-## Optional session digest
-
-Set a provider key only when digest extraction is needed:
+## 4. Serve the HTTP API
 
 ```bash
-export OPENAI_API_KEY="..."
-export REMEMBRA_LLM=openai
-remembra --http
+./target/release/remembera serve
+# listening on 127.0.0.1:8787
 ```
 
-Embeddings are off by default. See [providers](providers.md) before enabling
-semantic search or injecting a local adapter.
+```bash
+curl -s localhost:8787/health
+curl -s -X POST localhost:8787/api/v1/memories \
+  -H 'content-type: application/json' \
+  -d '{"type":"fact","content":"Remembera runs on Rust"}'
+curl -s 'localhost:8787/api/v1/memories/search?q=Rust'
+```
 
-## Next steps
+Open <http://127.0.0.1:8787/ui> for the embedded dashboard.
 
-- [API and SDK reference](public-api.md) / [SDK details](sdk.md)
-- [MCP tools](tools.md)
-- [Security and deployment](security.md)
-- [Backup and migration](migration-v4.9.md)
-- [Retrieval benchmark gate](benchmark-gate.md) — what §38 requires and what it catches
-- [V5.7.0 compatibility report](v5.7.0-compatibility.md) — the two default-on
-  ranking changes, and their escape hatches
-- [Troubleshooting](troubleshooting.md)
+Add `REMEMBRA_API_KEY=...` to require `Authorization: Bearer ...` or
+`x-api-key: ...` on every protected route.
+
+## 5. Connect an MCP client
+
+```json
+{
+  "mcpServers": {
+    "remembera": {
+      "command": "/absolute/path/to/remembera",
+      "args": ["mcp"],
+      "env": { "REMEMBRA_DB": "/absolute/path/to/remembera.db" }
+    }
+  }
+}
+```
+
+The server exposes 24 tools (`memory_store`, `memory_search`, `memory_context`,
+`memory_lesson`, …). See [MCP reference](mcp.md).
+
+Verify it by hand:
+
+```bash
+printf '%s\n' \
+  '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"dev","version":"0"}}}' \
+  '{"jsonrpc":"2.0","method":"notifications/initialized"}' \
+  '{"jsonrpc":"2.0","id":2,"method":"tools/list"}' \
+  | ./target/release/remembera mcp
+```
+
+## 6. Encrypt at rest (optional)
+
+```bash
+KEY=$(./target/release/remembera keygen)
+export REMEMBRA_MASTER_KEYS="{\"k1\":\"$KEY\"}"
+export REMEMBRA_ACTIVE_KEY_ID=k1
+export REMEMBRA_ENCRYPT_AT_REST=1
+./target/release/remembera store "a secret" --type fact
+```
+
+The row on disk is ciphertext (`v1.k1.fields.…`); reads return plaintext.
+Rotate by adding `k2` to `REMEMBRA_MASTER_KEYS` and setting
+`REMEMBRA_ACTIVE_KEY_ID=k2`.
+
+## 7. Next steps
+
+- [Configuration](configuration.md) — every `REMEMBRA_*` variable.
+- [CLI reference](cli.md) — all 30 commands.
+- [HTTP API](http-api.md) — all routes.
+- [Retrieval](retrieval.md) — how ranking works.
