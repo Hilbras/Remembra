@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" width="1280" height="640" role="img" aria-label="Remembera — A fast, secure memory system for AI assistants">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1a1f2b"/>
+      <stop offset="0.55" stop-color="#0f1116"/>
+      <stop offset="1" stop-color="#07080b"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f8e59b"/>
+      <stop offset="0.45" stop-color="#d4af37"/>
+      <stop offset="1" stop-color="#a07c1c"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="0.78" cy="0.3" r="0.55">
+      <stop offset="0" stop-color="#d4af37" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#d4af37" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1280" height="640" fill="url(#bg)"/>
+  <rect width="1280" height="640" fill="url(#halo)"/>
+
+  <!-- monogram mark -->
+  <g transform="translate(80 120) scale(0.84)">
+    <g fill="none" stroke="#d4af37" stroke-width="6" stroke-linecap="round" opacity="0.75">
+      <path d="M348 190 L408 158"/><path d="M408 158 L434 232"/><path d="M434 232 L396 318"/>
+    </g>
+    <g fill="#e7c75a"><circle cx="408" cy="158" r="11"/><circle cx="434" cy="232" r="8"/><circle cx="396" cy="318" r="11"/></g>
+    <g fill="none" stroke="url(#gold)" stroke-width="32" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M170 372 V150 Q170 140 180 140 H252 C300 140 328 162 328 190 C328 218 300 240 252 240 H170"/>
+      <path d="M246 240 L330 372"/>
+    </g>
+    <g fill="url(#gold)"><circle cx="170" cy="140" r="24"/><circle cx="328" cy="190" r="26"/><circle cx="170" cy="372" r="24"/><circle cx="330" cy="372" r="24"/></g>
+    <circle cx="238" cy="190" r="16" fill="url(#gold)"/>
+  </g>
+
+  <text x="560" y="292" font-family="DejaVu Serif, Georgia, serif" font-size="96" font-weight="bold" fill="url(#gold)" letter-spacing="-1.5">Remembera</text>
+  <text x="566" y="356" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="26" fill="#aab2c4">A fast, secure memory system for AI assistants</text>
+
+  <!-- feature strip -->
+  <g font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="20" fill="#8b93a7">
+    <rect x="566" y="420" width="164" height="42" rx="21" fill="#171a22" stroke="#2b3140"/>
+    <text x="648" y="447" text-anchor="middle">Rust · SQLite</text>
+    <rect x="744" y="420" width="200" height="42" rx="21" fill="#171a22" stroke="#2b3140"/>
+    <text x="844" y="447" text-anchor="middle">AES-256-GCM at rest</text>
+    <rect x="958" y="420" width="164" height="42" rx="21" fill="#171a22" stroke="#2b3140"/>
+    <text x="1040" y="447" text-anchor="middle">24 MCP tools</text>
+  </g>
+</svg>

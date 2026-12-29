@@ -13,6 +13,7 @@ pub const INDEX_HTML: &str = r#"<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark light">
 <title>Remembera — memory dashboard</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect x='16' y='16' width='480' height='480' rx='112' fill='%230f1116'/%3E%3Cg fill='none' stroke='%23d4af37' stroke-width='32' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M170 372V150q0-10 10-10h72c48 0 76 22 76 50s-28 50-76 50h-82'/%3E%3Cpath d='M246 240l84 132'/%3E%3C/g%3E%3Cg fill='%23d4af37'%3E%3Ccircle cx='170' cy='140' r='24'/%3E%3Ccircle cx='328' cy='190' r='26'/%3E%3Ccircle cx='170' cy='372' r='24'/%3E%3Ccircle cx='330' cy='372' r='24'/%3E%3Ccircle cx='238' cy='190' r='16'/%3E%3C/g%3E%3C/svg%3E">
 <style>
 :root { --bg:#0f1116; --panel:#171a22; --line:#262b36; --text:#e6e9ef; --muted:#8b93a7; --accent:#d4af37; --ok:#3fb950; --err:#f85149; }
 * { box-sizing:border-box; }
@@ -39,6 +40,7 @@ pre { margin:0; white-space:pre-wrap; word-break:break-word; }
 </head>
 <body>
 <header>
+  <svg width='26' height='26' viewBox='0 0 512 512' aria-hidden='true'><rect x='16' y='16' width='480' height='480' rx='112' fill='#171a22' stroke='#2b3140' stroke-width='6'/><g fill='none' stroke='#d4af37' stroke-width='32' stroke-linecap='round' stroke-linejoin='round'><path d='M170 372V150q0-10 10-10h72c48 0 76 22 76 50s-28 50-76 50h-82'/><path d='M246 240l84 132'/></g><g fill='#d4af37'><circle cx='170' cy='140' r='24'/><circle cx='328' cy='190' r='26'/><circle cx='170' cy='372' r='24'/><circle cx='330' cy='372' r='24'/><circle cx='238' cy='190' r='16'/></g></svg>
   <h1>Remembera</h1>
   <span class="badge" id="status">connecting…</span>
   <span style="flex:1"></span>

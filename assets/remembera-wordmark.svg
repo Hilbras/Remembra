@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-label="Remembera">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1a1f2b"/>
+      <stop offset="0.55" stop-color="#0f1116"/>
+      <stop offset="1" stop-color="#07080b"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f8e59b"/>
+      <stop offset="0.45" stop-color="#d4af37"/>
+      <stop offset="1" stop-color="#a07c1c"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="320" fill="url(#bg)"/>
+
+  <!-- monogram mark (bare, no tile) -->
+  <g transform="translate(-52 22) scale(0.72)">
+    <g fill="none" stroke="#d4af37" stroke-width="6" stroke-linecap="round" opacity="0.75">
+      <path d="M348 190 L408 158"/><path d="M408 158 L434 232"/><path d="M434 232 L396 318"/>
+    </g>
+    <g fill="#e7c75a"><circle cx="408" cy="158" r="11"/><circle cx="434" cy="232" r="8"/><circle cx="396" cy="318" r="11"/></g>
+    <g fill="none" stroke="url(#gold)" stroke-width="32" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M170 372 V150 Q170 140 180 140 H252 C300 140 328 162 328 190 C328 218 300 240 252 240 H170"/>
+      <path d="M246 240 L330 372"/>
+    </g>
+    <g fill="url(#gold)"><circle cx="170" cy="140" r="24"/><circle cx="328" cy="190" r="26"/><circle cx="170" cy="372" r="24"/><circle cx="330" cy="372" r="24"/></g>
+    <circle cx="238" cy="190" r="16" fill="url(#gold)"/>
+  </g>
+
+  <text x="318" y="168" font-family="DejaVu Serif, Georgia, serif" font-size="104" font-weight="bold" fill="url(#gold)" letter-spacing="-1">Remembera</text>
+  <text x="322" y="226" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="25" fill="#8b93a7" letter-spacing="3.4">A FAST, SECURE MEMORY SYSTEM FOR AI ASSISTANTS</text>
+</svg>

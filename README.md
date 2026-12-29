@@ -1,6 +1,6 @@
 <p align="center">
   <a href="https://github.com/Hilbras/Remembra">
-    <img src="https://img.shields.io/badge/Remembera-v6.0.0-d4af37?style=for-the-badge&labelColor=111318" alt="Remembera v6.0.0">
+    <img src="assets/png/remembera-logo-256.png" alt="Remembera" width="128" height="128">
   </a>
 </p>
 
