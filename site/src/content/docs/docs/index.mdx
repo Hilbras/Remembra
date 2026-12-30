@@ -1,0 +1,56 @@
+---
+title: "Remembera documentation"
+description: "A fast, secure, two-tier memory system for AI assistants — one Rust binary, SQLite, encrypted at rest, HTTP, MCP and CLI."
+---
+
+import stats from "../../../data/stats.json";
+
+Remembera gives an AI assistant durable, inspectable memory outside the context
+window: facts, preferences, decisions, lessons, patterns and relationships —
+with trust, provenance, lifecycle, versioning and a cross-user insight tier.
+
+It is one Rust crate, one binary, and one SQLite database. No external runtime,
+no native build step, no provider key required for local use.
+
+## What it does
+
+| Area | What it means in practice |
+|---|---|
+| **Memory model** | {stats.memoryTypes} memory types, provenance, trust levels, retention modes, sensitivity bands, legal hold, optimistic concurrency (`version`), owner/access, temporal bounds, typed relations. |
+| **Retrieval** | Temporal query parsing, BM25-lite lexical scoring, local vector similarity, Reciprocal Rank Fusion, provenance/trust/retention/recency modifiers, a standing-instruction gate, relation expansion, MMR and dedupe. |
+| **Context** | Token-bounded deterministic assembly with a CJK-aware token counter. |
+| **Main tier** | Lesson capture with causal links, feedback-driven trust recalibration with a cooldown, behavioral pattern mining. |
+| **Sub tier** | Privacy-preserved cross-user insights with source tenants, and causal chain walks. |
+| **Lifecycle** | A composite health score, aging/archived states, `maintain` archival, and duplicate/contradiction/fragment findings. |
+| **History & audit** | Version snapshots with unified diffs, an append-only audit log, `forget` and `revive`. |
+| **Snapshots** | Export/import, preview, and optional HMAC-SHA256 signing. |
+| **Security** | Envelope AES-256-GCM with HKDF purpose keys and rotation, prompt-injection scanning, a sensitive-data policy, PII redaction, API key auth, strict tenant mode, security headers, CORS and quotas. |
+| **Providers** | Optional OpenAI-compatible, Anthropic and Ollama LLM and embedding adapters with retry, timeout and budget policy. |
+| **Jobs** | A durable SQLite job ledger with leases and retries, a bounded in-memory queue, and worker/scheduler roles. |
+| **Evaluation** | precision@k, recall@k, MRR, nDCG@k, hit-rate@k, latency percentiles, token efficiency and duplicate rate. |
+
+## Install
+
+Requires Rust 1.89+ (edition 2024).
+
+```bash
+git clone https://github.com/Hilbras/Remembra.git
+cd Remembra
+cargo build --release
+```
+
+```bash
+./target/release/remembera store "The user prefers dark mode in the IDE" \
+  --type preference --tag ui
+./target/release/remembera search "dark mode" --limit 5
+```
+
+## Surfaces
+
+- **CLI** — {stats.cliCommands} commands for every operation.
+- **HTTP API** — {stats.httpRoutes} routes under `/api/v1`, plus health and the dashboard.
+- **MCP** — {stats.mcpTools} tools over stdio for any MCP client.
+- **Dashboard** — a self-contained page at `/ui`.
+
+Start with [Getting started](/docs/getting-started/), or jump to the
+[HTTP API](/docs/http-api/) and [MCP](/docs/mcp/) references.

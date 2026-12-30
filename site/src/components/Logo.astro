@@ -1,0 +1,42 @@
+---
+/*
+ * Remembera brand mark — the gold R-monogram with the memory-node
+ * constellation, matching assets/remembera-icon.svg.
+ */
+interface Props {
+  size?: number;
+}
+
+const { size = 28 } = Astro.props;
+---
+
+<svg
+  width={size}
+  height={size}
+  viewBox="0 0 512 512"
+  fill="none"
+  aria-hidden="true"
+>
+  <rect x="16" y="16" width="480" height="480" rx="112" fill="#12151c" stroke="#2b3140" stroke-width="8" />
+  <g stroke="#d4af37" stroke-width="8" stroke-linecap="round" opacity="0.8">
+    <path d="M348 190L408 158" />
+    <path d="M408 158L434 232" />
+    <path d="M434 232L396 318" />
+  </g>
+  <g fill="#e7c75a">
+    <circle cx="408" cy="158" r="12" />
+    <circle cx="434" cy="232" r="9" />
+    <circle cx="396" cy="318" r="12" />
+  </g>
+  <g fill="none" stroke="#d4af37" stroke-width="32" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M170 372V150q0-10 10-10h72c48 0 76 22 76 50s-28 50-76 50h-82" />
+    <path d="M246 240l84 132" />
+  </g>
+  <g fill="#d4af37">
+    <circle cx="170" cy="140" r="24" />
+    <circle cx="328" cy="190" r="26" />
+    <circle cx="170" cy="372" r="24" />
+    <circle cx="330" cy="372" r="24" />
+    <circle cx="238" cy="190" r="16" />
+  </g>
+</svg>

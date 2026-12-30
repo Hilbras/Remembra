@@ -4,3 +4,8 @@
 *.db-wal
 .DS_Store
 .env
+
+# Public site build artifacts
+site/node_modules/
+site/dist/
+site/.astro/

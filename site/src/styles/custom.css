@@ -1,0 +1,284 @@
+/*
+ * Starlight theme values, aligned with the landing page in `pages/index.astro`
+ * and `styles/global.css`: the same warm gold-on-ink identity rather than the
+ * default blue. The tokens below are the ones Starlight exposes; the three
+ * accents are the visible ones (links, active sidebar item, focus rings).
+ *
+ * `--sl-color-accent` is the link colour, so it has to clear 4.5:1 against the
+ * code background it sits on — hence the darker gold in light mode, the same
+ * reason the landing page darkened `--gold-text`.
+ */
+
+/* Dark: ink with gold. */
+:root {
+  --sl-color-accent-low: #2a2210;
+  --sl-color-accent: #e2bd52;
+  --sl-color-accent-high: #f3d789;
+
+  --sl-color-bg: #0c0b09;
+  --sl-color-bg-nav: #0c0b09;
+  --sl-color-bg-sidebar: #12100c;
+  --sl-color-bg-inline-code: #1b1812;
+  --sl-color-backdrop-overlay: rgba(12, 11, 9, 0.72);
+  --sl-color-hairline: #1e1a12;
+  --sl-color-hairline-light: #262117;
+  --sl-color-hairline-shade: #262117;
+  --sl-color-text: #f2efe6;
+  --sl-color-text-accent: #f3d789;
+
+  /*
+   * Aside colours. Starlight's defaults are saturated blue/green/red, which
+   * fight the warm palette; these are mixed toward gold and ink so a note or a
+   * warning reads as part of the page rather than a foreign banner.
+   */
+  --sl-color-blue: #6f8fb8;
+  --sl-color-blue-low: #16202e;
+  --sl-color-blue-high: #b7cbe4;
+  --sl-color-green: #7fae83;
+  --sl-color-green-low: #162015;
+  --sl-color-green-high: #bfe0c1;
+  --sl-color-orange: #d6a94a;
+  --sl-color-orange-low: #2a2210;
+  --sl-color-orange-high: #f3d789;
+  --sl-color-red: #d97b72;
+  --sl-color-red-low: #2a1614;
+  --sl-color-red-high: #f0b4ad;
+  --sl-color-purple: #b193c9;
+  --sl-color-purple-low: #221a2b;
+  --sl-color-purple-high: #dbc4ea;
+
+  --sl-color-asides-border: var(--sl-color-hairline-light);
+  --sl-color-asides-text-accent: var(--sl-color-text-accent);
+
+  --sl-font: "Geist", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --sl-font-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+
+/* Light: warm paper with a darker gold for contrast on white. */
+:root[data-theme="light"] {
+  --sl-color-accent-low: #f3f0e7;
+  --sl-color-accent: #7f6410;
+  --sl-color-accent-high: #5f4a0b;
+
+  --sl-color-bg: #faf9f5;
+  --sl-color-bg-nav: #faf9f5;
+  --sl-color-bg-sidebar: #f3f0e7;
+  --sl-color-bg-inline-code: #f3f0e7;
+  --sl-color-backdrop-overlay: rgba(250, 249, 245, 0.8);
+  --sl-color-hairline: #efeade;
+  --sl-color-hairline-light: #e7e1d1;
+  --sl-color-hairline-shade: #e7e1d1;
+  --sl-color-text: #17150f;
+  --sl-color-text-accent: #7f6410;
+
+  --sl-color-blue: #2f5d8f;
+  --sl-color-blue-low: #e7eefa;
+  --sl-color-blue-high: #1e3f63;
+  --sl-color-green: #2f6b3a;
+  --sl-color-green-low: #e8f2e6;
+  --sl-color-green-high: #1f4a29;
+  --sl-color-orange: #7f6410;
+  --sl-color-orange-low: #f7f0dc;
+  --sl-color-orange-high: #5f4a0b;
+  --sl-color-red: #a5342a;
+  --sl-color-red-low: #fbecea;
+  --sl-color-red-high: #7d241d;
+  --sl-color-purple: #6b4a86;
+  --sl-color-purple-low: #f1e9f7;
+  --sl-color-purple-high: #503667;
+
+  --sl-color-asides-text-accent: var(--sl-color-text-accent);
+}
+
+/* The default Starlight hero/link hover is blue-tinted; keep it gold. */
+:root {
+  --sl-color-text-invert: #1a1503;
+}
+
+/*
+ * Docs tables.
+ *
+ * Starlight renders `table` as `display: block; overflow: auto`, which turns a
+ * wide table into a horizontal scroller with columns hidden off the edge. The
+ * provider and API reference tables are wide by nature, so they get a real
+ * table layout with wrapping cells and a smaller type instead. Endpoints and
+ * env-var names still break anywhere they need to.
+ */
+.sl-markdown-content table:not(:where(.not-content *)) {
+  display: table;
+  width: 100%;
+  table-layout: auto;
+  font-size: var(--sl-text-sm);
+}
+
+.sl-markdown-content table:not(:where(.not-content *)) th,
+.sl-markdown-content table:not(:where(.not-content *)) td {
+  padding: 0.45rem 0.7rem;
+  vertical-align: top;
+}
+
+.sl-markdown-content table:not(:where(.not-content *)) code {
+ /*
+  * `anywhere` lets a long endpoint or env var break only when it has to; the
+  * earlier `break-word` broke short ids like `anthropic` mid-word even when the
+  * column had room, because it broke unconditionally before distributing width.
+  */
+  overflow-wrap: anywhere;
+  font-size: var(--sl-text-xs);
+}
+
+/*
+ * The first column is an identifier (`openai`, `google-vertex`), never a value
+ * that should wrap. Keeping it on one line gives the table its natural width.
+ */
+.sl-markdown-content table:not(:where(.not-content *)) th:first-child,
+.sl-markdown-content table:not(:where(.not-content *)) td:first-child {
+  white-space: nowrap;
+}
+
+/*
+ * A type column holds one identifier (`Partial<SDKConfig>`), so it is kept
+ * whole where there is room; only the prose column is allowed to break inside
+ * a code span.
+ */
+.sl-markdown-content table:not(:where(.not-content *)) td:nth-child(2) code {
+  overflow-wrap: normal;
+  white-space: nowrap;
+}
+
+/* On a phone the table cannot fit; let it scroll there, as Starlight intends. */
+@media (max-width: 50rem) {
+  .sl-markdown-content table:not(:where(.not-content *)) {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+}
+
+/* ─── Structure ──────────────────────────────────────────────────────────── */
+
+/*
+ * Code blocks.
+ *
+ * `ec.config.mjs` points the frame chrome (border, radius, fonts, titlebar) at
+ * our tokens. One thing it cannot express is the code surface itself:
+ * `starlight-dark` hard-codes `--ec-codeBg` to `#011627`, a navy that reads as
+ * a different product on a warm ink page. Pinning it to the sidebar token keeps
+ * a block sitting on the page rather than floating above it. Light mode keeps
+ * GitHub's white, which reads correctly on warm paper.
+ */
+:root[data-theme="dark"] .expressive-code {
+  --ec-codeBg: var(--sl-color-bg-sidebar);
+}
+
+/*
+ * Headings.
+ *
+ * Starlight's default heading weight is 600 with tight tracking; the landing
+ * page uses 800 with -0.015em. Matching it makes the docs feel like the same
+ * product rather than a bolted-on manual. The scale stops at h2: an h3 in a
+ * guide is a subsection, and making it as loud as the page title flattens the
+ * hierarchy that the sidebar already establishes.
+ */
+.sl-markdown-content h1:not(:where(.not-content *)) {
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.sl-markdown-content h2:not(:where(.not-content *)) {
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  margin-top: 2.5em;
+  padding-top: 1.2em;
+  border-top: 1px solid var(--sl-color-hairline);
+}
+
+.sl-markdown-content h3:not(:where(.not-content *)) {
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  margin-top: 1.9em;
+}
+
+/* The first h2 sits right under the h1; a rule there would underline the title. */
+.sl-markdown-content h1 + h2:not(:where(.not-content *)) {
+  margin-top: 1.4em;
+  padding-top: 0;
+  border-top: none;
+}
+
+/*
+ * Sidebar.
+ *
+ * The top-level groups (`Start here`, `Guides`, `Reference`) are labels, not
+ * links, so they get the landing page's monospace eyebrow treatment. The active
+ * page is a gold pill, which is the one place the accent is used at full
+ * strength — it should read at a glance while scanning the tree.
+ */
+.sidebar-content .group-label > span {
+  font-family: var(--sl-font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--sl-color-text-accent);
+  opacity: 0.9;
+}
+
+.sidebar-content a[aria-current="page"] {
+  background: var(--sl-color-accent-low);
+  border-radius: 7px;
+  font-weight: 600;
+  color: var(--sl-color-text-accent);
+}
+
+/* Inline code: the landing page's tinted chip, not a full-contrast block. */
+.sl-markdown-content code:not(:where(.not-content *)):not(pre code) {
+  background: var(--sl-color-bg-inline-code);
+  border: 1px solid var(--sl-color-hairline);
+  border-radius: 5px;
+  padding: 0.12em 0.36em;
+  font-size: 0.86em;
+}
+
+/*
+ * Links in prose get an underline that only shows on hover, so a dense page of
+ * cross-references does not read as a wall of blue. The accent colour is the
+ * same gold as the landing page's links.
+ */
+.sl-markdown-content a:not(:where(.not-content *)) {
+  text-decoration: none;
+  border-bottom: 1px solid color-mix(in srgb, var(--sl-color-accent) 35%, transparent);
+  transition: border-color var(--sl-ease, 140ms) ease, color var(--sl-ease, 140ms) ease;
+}
+
+.sl-markdown-content a:hover:not(:where(.not-content *)) {
+  border-bottom-color: var(--sl-color-accent);
+}
+
+/*
+ * The hero on the docs index.
+ *
+ * Starlight's default hero stacks a title, tagline and two buttons. This page
+ * uses no `hero` frontmatter, so there is nothing to restyle — but the first
+ * paragraph acts as the lede, and it reads better one step larger.
+ */
+.sl-markdown-content > p:first-of-type:not(:where(.not-content *)) {
+  font-size: 1.06rem;
+  line-height: 1.7;
+  color: var(--sl-color-gray-2, var(--sl-color-text));
+}
+
+/* ─── Motion, kept minimal ──────────────────────────────────────────────── */
+
+/*
+ * The landing page animates reveals; the docs deliberately do not. A reference
+ * page is something readers scroll fast and re-read, and a fade-in on every
+ * section slows that down for no benefit.
+ *
+ * The one transition kept is on links, above, and it is 140 ms.
+ */
+@media (prefers-reduced-motion: reduce) {
+  .sl-markdown-content a:not(:where(.not-content *)) {
+    transition: none;
+  }
+}

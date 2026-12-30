@@ -1,0 +1,10 @@
+{
+  "version": 6,
+  "versionLabel": "6.0.0",
+  "tests": 71,
+  "memoryTypes": 14,
+  "mcpTools": 24,
+  "httpRoutes": 30,
+  "cliCommands": 30,
+  "modules": 31
+}

@@ -1,0 +1,23 @@
+{
+  "name": "@remembera/web",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev --port 4321",
+    "build": "node scripts/gen-stats.mjs && astro build",
+    "preview": "astro preview --port 4321",
+    "typecheck": "astro check",
+    "gen:stats": "node scripts/gen-stats.mjs"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "3.7.7",
+    "@astrojs/starlight": "0.43.2",
+    "astro": "7.4.14"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@types/node": "^26.0.0",
+    "typescript": "6.0.3"
+  }
+}

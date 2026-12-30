@@ -1,0 +1,14 @@
+{
+  "name": "Remembera — a fast, secure memory system for AI assistants",
+  "short_name": "Remembera",
+  "description": "Durable, inspectable memory for AI assistants — one Rust binary, SQLite, encrypted at rest, HTTP, MCP and CLI.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "browser",
+  "background_color": "#0c0b09",
+  "theme_color": "#0c0b09",
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

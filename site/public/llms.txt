@@ -1,0 +1,30 @@
+# Remembera
+
+> A fast, secure, two-tier memory system for AI assistants — one Rust binary, SQLite, encrypted at rest, HTTP, MCP and CLI.
+
+## Docs
+
+- [Documentation](https://remembera.hilbras.com/docs/): overview and module map.
+- [Getting started](https://remembera.hilbras.com/docs/getting-started/): build, first memory, MCP, encryption.
+- [CLI reference](https://remembera.hilbras.com/docs/cli/): all 30 commands.
+- [HTTP API](https://remembera.hilbras.com/docs/http-api/): 28 routes, auth, errors, middleware.
+- [MCP](https://remembera.hilbras.com/docs/mcp/): 24 tools and client configuration.
+- [Configuration](https://remembera.hilbras.com/docs/configuration/): every REMEMBRA_* variable.
+- [Architecture](https://remembera.hilbras.com/docs/architecture/): modules, data flow, storage schema.
+- [Retrieval](https://remembera.hilbras.com/docs/retrieval/): scoring, fusion, modifiers, ranking.
+- [Security](https://remembera.hilbras.com/docs/security/): encryption, policies, tenancy, threat model.
+- [Features](https://remembera.hilbras.com/docs/features/): memory model, tiers, lifecycle, snapshots.
+- [Development](https://remembera.hilbras.com/docs/development/): build, test, release, CI.
+
+## Surfaces
+
+- CLI — 30 commands.
+- HTTP API — 28 routes under /api/v1 plus health and dashboard.
+- MCP — 24 tools over stdio.
+- Dashboard — /ui.
+
+## Source
+
+- Repository: https://github.com/Hilbras/Remembra
+- Releases: https://github.com/Hilbras/Remembra/releases
+- Changelog: https://github.com/Hilbras/Remembra/blob/main/CHANGELOG.md
